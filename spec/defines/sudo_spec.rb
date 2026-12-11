@@ -13,7 +13,7 @@ describe 'sudo::conf', type: :define do
         },
       },
       lsbdistcodename: 'wheezy',
-      puppetversion: '3.7.0'
+      puppetversion: '3.7.0',
     }
   end
 
@@ -21,7 +21,7 @@ describe 'sudo::conf', type: :define do
     {
       priority:        10,
       content:         '%admins ALL=(ALL) NOPASSWD: ALL',
-      sudo_config_dir: '/etc/sudoers.d'
+      sudo_config_dir: '/etc/sudoers.d',
     }
   end
 
@@ -33,7 +33,7 @@ describe 'sudo::conf', type: :define do
     it do
       is_expected.to contain_sudo__conf('admins').with(
         priority: params[:priority],
-        content:  params[:content]
+        content:  params[:content],
       )
     end
 
@@ -44,14 +44,14 @@ describe 'sudo::conf', type: :define do
         owner:   'root',
         group:   'root',
         path:    file_path,
-        mode:    '0440'
+        mode:    '0440',
       )
     end
 
     it do
       is_expected.to contain_exec("sudo-syntax-check for file #{params[:sudo_config_dir]}/#{params[:priority]}_#{title}").with(
         command:     "visudo -c || ( rm -f '#{params[:sudo_config_dir]}/#{params[:priority]}_#{title}' && exit 1)",
-        refreshonly: 'true'
+        refreshonly: 'true',
       )
     end
 
@@ -68,14 +68,14 @@ describe 'sudo::conf', type: :define do
       {
         priority:        5,
         content:         '%admins ALL=(ALL) NOPASSWD: ALL',
-        sudo_config_dir: '/etc/sudoers.d'
+        sudo_config_dir: '/etc/sudoers.d',
       }
     end
 
     it do
       is_expected.to contain_sudo__conf('admins').with(
         priority: params[:priority],
-        content:  params[:content]
+        content:  params[:content],
       )
     end
 
@@ -86,14 +86,14 @@ describe 'sudo::conf', type: :define do
         owner:   'root',
         group:   'root',
         path:    file_path,
-        mode:    '0440'
+        mode:    '0440',
       )
     end
 
     it do
       is_expected.to contain_exec("sudo-syntax-check for file #{params[:sudo_config_dir]}/0#{params[:priority]}_#{title}").with(
         command:     "visudo -c || ( rm -f '#{params[:sudo_config_dir]}/0#{params[:priority]}_#{title}' && exit 1)",
-        refreshonly: 'true'
+        refreshonly: 'true',
       )
     end
 
@@ -110,7 +110,7 @@ describe 'sudo::conf', type: :define do
       {
         priority:        5,
         content:         '%admins_hq ALL=(ALL) NOPASSWD: ALL',
-        sudo_config_dir: '/etc/sudoers.d'
+        sudo_config_dir: '/etc/sudoers.d',
       }
     end
 
@@ -126,14 +126,14 @@ describe 'sudo::conf', type: :define do
         owner:   'root',
         group:   'root',
         path:    file_path,
-        mode:    '0440'
+        mode:    '0440',
       )
     end
 
     it do
       is_expected.to contain_exec("sudo-syntax-check for file #{params[:sudo_config_dir]}/0#{params[:priority]}_#{title}").with(
         command:     "visudo -c || ( rm -f '#{file_path}' && exit 1)",
-        refreshonly: 'true'
+        refreshonly: 'true',
       )
     end
 
@@ -150,7 +150,7 @@ describe 'sudo::conf', type: :define do
         ensure:          'absent',
         priority:        10,
         content:         '%admins ALL=(ALL) NOPASSWD: ALL',
-        sudo_config_dir: '/etc/sudoers.d'
+        sudo_config_dir: '/etc/sudoers.d',
       }
     end
 
@@ -161,7 +161,7 @@ describe 'sudo::conf', type: :define do
         owner:   'root',
         group:   'root',
         path:    file_path,
-        mode:    '0440'
+        mode:    '0440',
       )
     end
   end
@@ -175,7 +175,7 @@ describe 'sudo::conf', type: :define do
         ensure:          'absent',
         priority:        5,
         content:         '%admins ALL=(ALL) NOPASSWD: ALL',
-        sudo_config_dir: '/etc/sudoers.d'
+        sudo_config_dir: '/etc/sudoers.d',
       }
     end
 
@@ -186,7 +186,7 @@ describe 'sudo::conf', type: :define do
         owner: 'root',
         group: 'root',
         path: file_path,
-        mode: '0440'
+        mode: '0440',
       )
     end
   end
@@ -199,8 +199,8 @@ describe 'sudo::conf', type: :define do
       {
         content: [
           '%admins ALL=(ALL) NOPASSWD: ALL',
-          '%wheel ALL=(ALL) NOPASSWD: ALL'
-        ]
+          '%wheel ALL=(ALL) NOPASSWD: ALL',
+        ],
       }
     end
 
@@ -211,7 +211,7 @@ describe 'sudo::conf', type: :define do
         owner: 'root',
         group: 'root',
         path: file_path,
-        mode: '0440'
+        mode: '0440',
       )
     end
   end
@@ -226,7 +226,7 @@ describe 'sudo::conf', type: :define do
         ensure:          'absent',
         priority:        10,
         content:         '%admins ALL=(ALL) NOPASSWD: ALL',
-        sudo_config_dir: '/etc/sudoers.d'
+        sudo_config_dir: '/etc/sudoers.d',
       }
     end
 
@@ -240,7 +240,7 @@ describe 'sudo::conf', type: :define do
         owner:   'root',
         group:   'root',
         path:    "#{file_path}_foobar",
-        mode:    '0440'
+        mode:    '0440',
       )
       is_expected.to contain_exec('sudo-syntax-check for file /etc/sudoers.d/10_admins_foobar')
     end
@@ -256,7 +256,7 @@ describe 'sudo::conf', type: :define do
         ensure:          'absent',
         priority:        10,
         content:         '%admins ALL=(ALL) NOPASSWD: ALL',
-        sudo_config_dir: '/etc/sudoers.d'
+        sudo_config_dir: '/etc/sudoers.d',
       }
     end
 
@@ -269,7 +269,7 @@ describe 'sudo::conf', type: :define do
         owner:   'root',
         group:   'root',
         path:    '/etc/sudoers.d/alpha_10_admins',
-        mode:    '0440'
+        mode:    '0440',
       )
       is_expected.to contain_exec('sudo-syntax-check for file /etc/sudoers.d/alpha_10_admins')
     end
@@ -285,7 +285,7 @@ describe 'sudo::conf', type: :define do
         ensure:          'absent',
         priority:        10,
         content:         '%admins ALL=(ALL) NOPASSWD: ALL',
-        sudo_config_dir: '/etc/sudoers.d'
+        sudo_config_dir: '/etc/sudoers.d',
       }
     end
 
@@ -298,7 +298,7 @@ describe 'sudo::conf', type: :define do
         owner:   'root',
         group:   'root',
         path:    '/etc/sudoers.d/alpha_10_admins_beta',
-        mode:    '0440'
+        mode:    '0440',
       )
       is_expected.to contain_exec('sudo-syntax-check for file /etc/sudoers.d/alpha_10_admins_beta')
     end
