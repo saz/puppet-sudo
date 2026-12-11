@@ -21,7 +21,7 @@ describe 'sudo' do
         let :params do
           {
             content_template: 'sudo/sudoers.ubuntu.erb',
-            content_string: 'some string'
+            content_string: 'some string',
           }
         end
 
@@ -32,7 +32,7 @@ describe 'sudo' do
         let :params do
           {
             content: 'sudo/sudoers.ubuntu.erb',
-            content_string: 'some string'
+            content_string: 'some string',
           }
         end
 
@@ -43,7 +43,7 @@ describe 'sudo' do
         context 'with deprecated content set' do
           let :params do
             {
-              content: 'sudo/sudoers.ubuntu.erb'
+              content: 'sudo/sudoers.ubuntu.erb',
             }
           end
 
@@ -54,7 +54,7 @@ describe 'sudo' do
       context 'with content_string set' do
         let :params do
           {
-            content_string: 'just a string'
+            content_string: 'just a string',
           }
         end
 
@@ -64,7 +64,7 @@ describe 'sudo' do
       context 'with content_template set' do
         let :params do
           {
-            content_template: 'sudo/sudoers.ubuntu.erb'
+            content_template: 'sudo/sudoers.ubuntu.erb',
           }
         end
 
@@ -75,7 +75,7 @@ describe 'sudo' do
         context 'wheel_config is absent' do
           let :params do
             {
-              wheel_config: 'absent'
+              wheel_config: 'absent',
             }
           end
 
@@ -86,7 +86,7 @@ describe 'sudo' do
         context 'wheel_config is password' do
           let :params do
             {
-              wheel_config: 'password'
+              wheel_config: 'password',
             }
           end
 
@@ -97,7 +97,7 @@ describe 'sudo' do
         context 'wheel_config is nopassword' do
           let :params do
             {
-              wheel_config: 'nopassword'
+              wheel_config: 'nopassword',
             }
           end
 
@@ -130,8 +130,8 @@ describe 'sudo' do
             defaults: {
               passwd_tries: {
                 value: 5,
-              }
-            }
+              },
+            },
           }
         end
 
@@ -145,8 +145,8 @@ describe 'sudo' do
               env_keep: {
                 operator: '+=',
                 value: 'SOME_VAR',
-              }
-            }
+              },
+            },
           }
         end
 
@@ -159,8 +159,8 @@ describe 'sudo' do
             defaults: {
               badpass_message: {
                 value: 'Password is wrong, please try again',
-              }
-            }
+              },
+            },
           }
         end
 
@@ -175,7 +175,7 @@ describe 'sudo' do
         enable: true,
         package_ensure: 'present',
         purge: true,
-        config_file_replace: true
+        config_file_replace: true,
       }
     end
 
@@ -183,14 +183,14 @@ describe 'sudo' do
      {
        package_ensure: 'present',
        purge: false,
-       config_file_replace: false
+       config_file_replace: false,
      },
      {
        package_ensure: 'latest',
        purge: true,
-       config_file_replace: false
-     }].each do |param_set|
-      describe "when #{param_set == {} ? 'using default' : 'specifying'} class parameters" do
+       config_file_replace: false,
+     },].each do |param_set|
+      describe "when #{(param_set == {}) ? 'using default' : 'specifying'} class parameters" do
         let :param_hash do
           default_params.merge(param_set)
         end
@@ -210,7 +210,7 @@ describe 'sudo' do
                   'major' => '7',
                 },
               },
-              puppetversion: '3.7.0'
+              puppetversion: '3.7.0',
             }
           end
 
@@ -223,7 +223,7 @@ describe 'sudo' do
                 'owner'   => 'root',
                 'group'   => 'root',
                 'mode'    => '0440',
-                'replace' => param_hash[:config_file_replace]
+                'replace' => param_hash[:config_file_replace],
               )
             end
 
@@ -234,14 +234,14 @@ describe 'sudo' do
                 'group'   => 'root',
                 'mode'    => '0550',
                 'recurse' => param_hash[:purge],
-                'purge'   => param_hash[:purge]
+                'purge'   => param_hash[:purge],
               )
             end
 
             it do
               is_expected.to contain_class('sudo::package').with(
                 'package'        => 'sudo',
-                'package_ensure' => param_hash[:package_ensure]
+                'package_ensure' => param_hash[:package_ensure],
               )
             end
           end
@@ -253,7 +253,7 @@ describe 'sudo' do
               os: {
                 'family' => 'AIX',
               },
-              puppetversion: '3.7.0'
+              puppetversion: '3.7.0',
             }
           end
 
@@ -265,7 +265,7 @@ describe 'sudo' do
               'owner'   => 'root',
               'group'   => 'system',
               'mode'    => '0440',
-              'replace' => param_hash[:config_file_replace]
+              'replace' => param_hash[:config_file_replace],
             )
           end
 
@@ -276,7 +276,7 @@ describe 'sudo' do
               'group'   => 'system',
               'mode'    => '0550',
               'recurse' => param_hash[:purge],
-              'purge'   => param_hash[:purge]
+              'purge'   => param_hash[:purge],
             )
           end
 
@@ -285,7 +285,7 @@ describe 'sudo' do
               'package'          => 'sudo',
               'package_ensure'   => param_hash[:package_ensure],
               'package_source'   => 'http://www.sudo.ws/sudo/dist/packages/AIX/5.3/sudo-1.8.27-1.aix53.rpm',
-              'package_provider' => 'rpm'
+              'package_provider' => 'rpm',
             )
           end
         end
@@ -311,7 +311,7 @@ describe 'sudo' do
               'owner'   => 'root',
               'group'   => 'root',
               'mode'    => '0440',
-              'replace' => param_hash[:config_file_replace]
+              'replace' => param_hash[:config_file_replace],
             )
           end
 
@@ -322,7 +322,7 @@ describe 'sudo' do
               'group'   => 'root',
               'mode'    => '0550',
               'recurse' => param_hash[:purge],
-              'purge'   => param_hash[:purge]
+              'purge'   => param_hash[:purge],
             )
           end
 
@@ -331,23 +331,23 @@ describe 'sudo' do
               'package' => 'TCMsudo',
               'package_ensure' => param_hash[:package_ensure],
               'package_source' => 'http://www.sudo.ws/sudo/dist/packages/Solaris/10/TCMsudo-1.8.9p5-i386.pkg.gz',
-              'package_admin_file' => '/var/sadm/install/admin/puppet'
+              'package_admin_file' => '/var/sadm/install/admin/puppet',
             )
           end
 
           context 'when package is set' do
             let :params do
               {
-                package: 'mysudo'
+                package: 'mysudo',
               }
             end
 
             it do
               is_expected.to contain_class('sudo::package').with(
-                'package' => 'mysudo'
+                'package' => 'mysudo',
               )
               is_expected.to contain_package('mysudo').with(
-                'ensure' => 'present'
+                'ensure' => 'present',
               )
             end
           end
@@ -361,7 +361,7 @@ describe 'sudo' do
                 'name'   => 'Solaris',
               },
               kernelrelease: '5.11',
-              puppetversion: '3.7.0'
+              puppetversion: '3.7.0',
             }
           end
 
@@ -373,7 +373,7 @@ describe 'sudo' do
               'owner'   => 'root',
               'group'   => 'root',
               'mode'    => '0440',
-              'replace' => param_hash[:config_file_replace]
+              'replace' => param_hash[:config_file_replace],
             )
           end
 
@@ -384,14 +384,14 @@ describe 'sudo' do
               'group'   => 'root',
               'mode'    => '0550',
               'recurse' => param_hash[:purge],
-              'purge'   => param_hash[:purge]
+              'purge'   => param_hash[:purge],
             )
           end
 
           it do
             is_expected.to contain_class('sudo::package').with(
               'package' => 'pkg://solaris/security/sudo',
-              'package_ensure' => param_hash[:package_ensure]
+              'package_ensure' => param_hash[:package_ensure],
             )
           end
         end
@@ -409,7 +409,7 @@ describe 'sudo' do
               'major' => '7',
             },
           },
-          puppetversion: '3.7.0'
+          puppetversion: '3.7.0',
         }
       end
 
@@ -418,7 +418,7 @@ describe 'sudo' do
       context 'secure_path is set' do
         let :params do
           {
-            secure_path: 'SecurePathHere'
+            secure_path: 'SecurePathHere',
           }
         end
 

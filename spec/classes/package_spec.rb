@@ -15,12 +15,14 @@ describe 'sudo::package' do
       when 'AIX'
         it { is_expected.to contain_package('foobar') }
       when 'Solaris'
-        package_name = case facts[:kernelrelease]
-                       when '5.10'
-                         'TCMsudo'
-                       else
-                         'pkg://solaris/security/sudo'
-                       end
+        let(:package_name) do
+          case facts[:kernelrelease]
+          when '5.10'
+            'TCMsudo'
+          else
+            'pkg://solaris/security/sudo'
+          end
+        end
         let(:params) do
           {
             package: package_name,
@@ -30,7 +32,7 @@ describe 'sudo::package' do
         it do
           is_expected.to contain_class('sudo::package::solaris').with(
             'package'        => package_name,
-            'package_ensure' => 'present'
+            'package_ensure' => 'present',
           )
           is_expected.to contain_package(package_name).with('ensure' => 'present')
         end
