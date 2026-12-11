@@ -84,7 +84,9 @@
 #   The secure_path variable in sudoers.
 #
 # @param ldap_enable
-#   Enable ldap support on the package
+#   Enable ldap support on the package.
+#   Ubuntu 26.04 and later no longer provide the sudo-ldap package, so LDAP
+#   authentication has to be configured via PAM there.
 #
 # @param delete_on_error
 #   True if you want that the configuration is deleted on an error
@@ -165,6 +167,9 @@ class sudo (
   case $ldap_enable {
     true: {
       if $package_ldap == undef {
+        if $facts['os']['name'] == 'Ubuntu' and versioncmp($facts['os']['release']['major'], '26.04') >= 0 {
+          fail("ldap_enable is not supported on Ubuntu ${facts['os']['release']['major']} and later, because the sudo-ldap package was removed. Use PAM based LDAP authentication instead, or set package_ldap to a package that provides LDAP support.")
+        }
         fail('on your os ldap support for sudo is not yet supported')
       }
       $package_real = $package_ldap

@@ -426,4 +426,53 @@ describe 'sudo' do
       end
     end
   end
+
+  describe 'ldap support' do
+    let :facts do
+      {
+        os: {
+          'family'  => 'Debian',
+          'name'    => 'Ubuntu',
+          'release' => {
+            'full'  => release,
+            'major' => release,
+          },
+        },
+        puppetversion: '3.7.0',
+      }
+    end
+
+    ['24.04', '26.04', '26.10'].each do |ubuntu_release|
+      context "on Ubuntu #{ubuntu_release}" do
+        let(:release) { ubuntu_release }
+
+        it { is_expected.to contain_package('sudo').with('ensure' => 'present') }
+
+        context 'with ldap_enable set to true' do
+          let :params do
+            {
+              ldap_enable: true,
+            }
+          end
+
+          if ubuntu_release >= '26.04'
+            it { is_expected.to compile.and_raise_error(%r{ldap_enable is not supported on Ubuntu #{ubuntu_release}.*sudo-ldap package was removed}) }
+          else
+            it { is_expected.to contain_package('sudo-ldap').with('ensure' => 'present') }
+          end
+        end
+
+        context 'with package_ldap set' do
+          let :params do
+            {
+              ldap_enable: true,
+              package_ldap: 'custom-sudo-ldap',
+            }
+          end
+
+          it { is_expected.to contain_package('custom-sudo-ldap').with('ensure' => 'present') }
+        end
+      end
+    end
+  end
 end
