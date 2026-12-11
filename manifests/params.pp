@@ -7,6 +7,15 @@ class sudo::params {
   $config_file_mode = '0440'
   $config_dir_mode  = '0640'
 
+  # sudo 1.9.1 introduced the @include and @includedir directives.
+  # AIX and Solaris 10 still ship sudo versions older than that.
+  if $facts['os']['family'] == 'AIX' or
+  ($facts['os']['family'] == 'Solaris' and $facts['kernelrelease'] == '5.10') {
+    $include_directive = '#includedir'
+  } else {
+    $include_directive = '@includedir'
+  }
+
   case $facts['os']['family'] {
     'Debian': {
       case $facts['os']['name'] {

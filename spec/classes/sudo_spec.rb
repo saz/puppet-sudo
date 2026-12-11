@@ -475,4 +475,93 @@ describe 'sudo' do
       end
     end
   end
+
+  describe 'includedir directive' do
+    context 'on Ubuntu' do
+      let :facts do
+        {
+          os: {
+            'family'  => 'Debian',
+            'name'    => 'Ubuntu',
+            'release' => {
+              'full'  => '24.04',
+              'major' => '24.04',
+            },
+          },
+          puppetversion: '3.7.0',
+        }
+      end
+
+      it { is_expected.to contain_file('/etc/sudoers').with_content(%r{^@includedir /etc/sudoers\.d$}) }
+    end
+
+    context 'on AIX' do
+      let :facts do
+        {
+          os: {
+            'family' => 'AIX',
+            'name'   => 'AIX',
+          },
+          puppetversion: '3.7.0',
+        }
+      end
+
+      it { is_expected.to contain_file('/etc/sudoers').with_content(%r{^#includedir /etc/sudoers\.d$}) }
+    end
+
+    context 'on Solaris 10' do
+      let :facts do
+        {
+          os: {
+            'family'   => 'Solaris',
+            'name'     => 'Solaris',
+            'hardware' => 'i386',
+          },
+          kernelrelease: '5.10',
+          puppetversion: '3.7.0',
+        }
+      end
+
+      it { is_expected.to contain_file('/etc/sudoers').with_content(%r{^#includedir /etc/sudoers\.d$}) }
+    end
+
+    context 'on Solaris 11' do
+      let :facts do
+        {
+          os: {
+            'family' => 'Solaris',
+            'name'   => 'Solaris',
+          },
+          kernelrelease: '5.11',
+          puppetversion: '3.7.0',
+        }
+      end
+
+      it { is_expected.to contain_file('/etc/sudoers').with_content(%r{^@includedir /etc/sudoers\.d$}) }
+    end
+
+    context 'with extra_include_dirs' do
+      let :facts do
+        {
+          os: {
+            'family'  => 'Debian',
+            'name'    => 'Ubuntu',
+            'release' => {
+              'full'  => '24.04',
+              'major' => '24.04',
+            },
+          },
+          puppetversion: '3.7.0',
+        }
+      end
+
+      let :params do
+        {
+          extra_include_dirs: ['/etc/sudoers.d.extra'],
+        }
+      end
+
+      it { is_expected.to contain_file('/etc/sudoers').with_content(%r{^@includedir /etc/sudoers\.d\.extra$}) }
+    end
+  end
 end

@@ -63,8 +63,7 @@ root	ALL=(ALL) SETENV: ALL
 # %users  localhost=/sbin/shutdown -h now
 
 # Read drop-in files
-# the # does not mark the line as a comment
-#includedir <%= @config_dir %>
+<%= @include_directive %> <%= @config_dir %>
 <% @extra_include_dirs.each do |include_dir| -%>
-#includedir <%= include_dir %>
+<%= @include_directive %> <%= include_dir %>
 <% end if @extra_include_dirs -%>

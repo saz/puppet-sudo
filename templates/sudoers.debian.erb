@@ -21,10 +21,10 @@ root	ALL=(ALL:ALL) ALL
 # Allow members of group sudo to execute any command
 %sudo	ALL=(ALL:ALL) ALL
 
-# See sudoers(5) for more information on "#include" directives:
+# See sudoers(5) for more information on "@include" directives:
 
-#includedir <%= @config_dir %>
+<%= @include_directive %> <%= @config_dir %>
 <% @extra_include_dirs.each do |include_dir| -%>
-#includedir <%= include_dir %>
+<%= @include_directive %> <%= include_dir %>
 <% end if @extra_include_dirs -%>
 
