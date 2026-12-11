@@ -4,13 +4,43 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## [v11.0.0](https://github.com/saz/puppet-sudo/tree/v11.0.0) (2026-12-11)
+
+[Full Changelog](https://github.com/saz/puppet-sudo/compare/v10.0.1...v11.0.0)
+
+**Breaking changes:**
+
+- drop EOL Ubuntu OS [\#358](https://github.com/saz/puppet-sudo/pull/358) ([saz](https://github.com/saz))
+
+**Implemented enhancements:**
+
+- Use @includedir on sudo 1.9.1 and newer [\#361](https://github.com/saz/puppet-sudo/pull/361) ([saz](https://github.com/saz))
+- add RedHat/CentOS 10 and Debian 13 as supported OS [\#359](https://github.com/saz/puppet-sudo/pull/359) ([saz](https://github.com/saz))
+- add support for openvox 9 [\#357](https://github.com/saz/puppet-sudo/pull/357) ([saz](https://github.com/saz))
+- Set the sudoers.d mode to 0750 [\#351](https://github.com/saz/puppet-sudo/pull/351) ([bigon](https://github.com/bigon))
+- feat: add openwrt support [\#349](https://github.com/saz/puppet-sudo/pull/349) ([VILJkid](https://github.com/VILJkid))
+
+**Fixed bugs:**
+
+- Handle removal of sudo-ldap on Ubuntu 26.04 [\#360](https://github.com/saz/puppet-sudo/pull/360) ([saz](https://github.com/saz))
+
+**Closed issues:**
+
+- Support Debian 13 [\#354](https://github.com/saz/puppet-sudo/issues/354)
+- Ubuntu 26.04: sudo-ldap does not exist any more [\#353](https://github.com/saz/puppet-sudo/issues/353)
+- Remove sudoversion deprecation warning and bump to major version change [\#352](https://github.com/saz/puppet-sudo/issues/352)
+- /etc/sudoers.d/ mode changed to 0550 [\#350](https://github.com/saz/puppet-sudo/issues/350)
+- Unexpected changes to sudoers after upgrading to 9.0.2 on Oracle Linux 7 [\#330](https://github.com/saz/puppet-sudo/issues/330)
+- How can I installed sudo-sssd instead of sudo? [\#324](https://github.com/saz/puppet-sudo/issues/324)
+- Reminder: switch to @includedir after 1st July 2025 [\#313](https://github.com/saz/puppet-sudo/issues/313)
+
 ## [v10.0.1](https://github.com/saz/puppet-sudo/tree/v10.0.1) (2026-10-02)
 
 [Full Changelog](https://github.com/saz/puppet-sudo/compare/v10.0.0...v10.0.1)
 
 **Fixed bugs:**
 
-- Do not warn on every run when the sudoversion fact resolves [\#347](https://github.com/saz/puppet-sudo/pull/347) ([houssemexo26](https://github.com/houssemexo26))
+- Do not warn on every run when the sudoversion fact resolves [\#347](https://github.com/saz/puppet-sudo/pull/347) ([hbexo](https://github.com/hbexo))
 
 **Closed issues:**
 
