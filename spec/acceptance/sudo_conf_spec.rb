@@ -47,7 +47,8 @@ describe 'sudo::conf class' do
     end
 
     describe command("su - nosudoguy -c 'sudo echo Hello World'") do
-      its(:stderr) { is_expected.to match %r{no tty present and no askpass program specified|a terminal is required to read the password} }
+      # classic sudo and sudo-rs (Ubuntu 26.04+) use different denial messages
+      its(:stderr) { is_expected.to match %r{no tty present and no askpass program specified|a terminal is required to read the password|I'm sorry} }
       its(:exit_status) { is_expected.to eq 1 }
     end
   end
