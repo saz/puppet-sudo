@@ -278,7 +278,9 @@ Default value: `$sudo::params::secure_path`
 
 Data type: `Boolean`
 
-Enable ldap support on the package
+Enable ldap support on the package.
+Ubuntu 26.04 and later no longer provide the sudo-ldap package, so LDAP
+authentication has to be configured via PAM there.
 
 Default value: `false`
 

@@ -55,7 +55,10 @@ If this is not what you're expecting, set `purge` and/or `config_file_replace` t
 #### Use LDAP along with sudo
 
 Sudo do not always include by default the support for LDAP.
-On Debian and Ubuntu a special package sudo-ldap will be used.
+On Debian and Ubuntu before 26.04 a special package sudo-ldap will be used.
+Ubuntu 26.04 and later no longer provide the sudo-ldap package, so `ldap_enable`
+is not supported there. Configure LDAP authentication via PAM instead, which
+works with the regular sudo package.
 On Gentoo there is also the needing to include [puppet portage module by Gentoo](https://forge.puppetlabs.com/gentoo/portage). If not present, only a notification will be shown.
 
 ```puppet

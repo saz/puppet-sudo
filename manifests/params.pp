@@ -13,14 +13,22 @@ class sudo::params {
         'Ubuntu': {
           $content_template = "${content_base}sudoers.ubuntu.erb"
           $secure_path      = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/puppetlabs/bin:/snap/bin'
+
+          # Ubuntu 26.04 and later no longer ship the sudo-ldap package.
+          # LDAP authentication has to be configured via PAM instead.
+          if versioncmp($facts['os']['release']['major'], '26.04') >= 0 {
+            $package_ldap = undef
+          } else {
+            $package_ldap = 'sudo-ldap'
+          }
         }
         default: {
           $content_template = "${content_base}sudoers.debian.erb"
           $secure_path      = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/puppetlabs/bin'
+          $package_ldap     = 'sudo-ldap'
         }
       }
       $package            = 'sudo'
-      $package_ldap       = 'sudo-ldap'
       $package_ensure     = 'present'
       $package_source     = undef
       $package_admin_file = undef
