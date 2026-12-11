@@ -100,8 +100,7 @@ Defaults!<%= command %> !log_output
 # ALL ALL=(ALL) ALL  # WARNING: only use this together with 'Defaults targetpw'
 
 ## Read drop-in files
-## (the '#' here does not indicate a comment)
-#includedir <%= @config_dir %>
+<%= @include_directive %> <%= @config_dir %>
 <% @extra_include_dirs.each do |include_dir| -%>
-#includedir <%= include_dir %>
+<%= @include_directive %> <%= include_dir %>
 <% end if @extra_include_dirs -%>

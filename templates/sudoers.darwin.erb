@@ -58,7 +58,7 @@ root	ALL=(ALL) ALL
 # Samples
 # %users  ALL=/sbin/mount /cdrom,/sbin/umount /cdrom
 # %users  localhost=/sbin/shutdown -h now
-#includedir <%= @config_dir %>
+<%= @include_directive %> <%= @config_dir %>
 <% @extra_include_dirs.each do |include_dir| -%>
-#includedir <%= include_dir %>
+<%= @include_directive %> <%= include_dir %>
 <% end if @extra_include_dirs -%>
