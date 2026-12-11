@@ -8,13 +8,13 @@ describe 'sudo::package::aix' do
         package: 'sudo',
         package_ensure: 'present',
         package_source: 'http://www.sudo.ws/sudo/dist/packages/AIX/5.3/sudo-1.8.27-1.aix53.rpm',
-        package_provider: 'rpm'
+        package_provider: 'rpm',
       }
     end
 
     let :facts do
       {
-        osfamily: 'AIX'
+        osfamily: 'AIX',
       }
     end
 
@@ -22,7 +22,7 @@ describe 'sudo::package::aix' do
       is_expected.to contain_package('sudo').with(
         'ensure'   => 'present',
         'source'   => 'http://www.sudo.ws/sudo/dist/packages/AIX/5.3/sudo-1.8.27-1.aix53.rpm',
-        'provider' => 'rpm'
+        'provider' => 'rpm',
       )
     end
   end
@@ -32,20 +32,20 @@ describe 'sudo::package::aix' do
       {
         package: 'sudo',
         package_ensure: 'present',
-        package_provider: 'yum'
+        package_provider: 'yum',
       }
     end
 
     let :facts do
       {
-        osfamily: 'AIX'
+        osfamily: 'AIX',
       }
     end
 
     it do
       is_expected.to contain_package('sudo').with(
         'ensure'   => 'present',
-        'provider' => 'yum'
+        'provider' => 'yum',
       )
     end
   end

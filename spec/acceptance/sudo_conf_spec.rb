@@ -54,14 +54,20 @@ describe 'sudo::conf class' do
 
   { prefix: 'puppet_', suffix: '_puppet' }.each do |k, v|
     context "with ignore and #{k} set to #{v} specified managed file" do
-      case k
-      when :prefix
-        purge_ignore = "[!#{v}]*"
-        target_fname = "/etc/sudoers.d/#{v}10_janedoe_nopasswd"
-      else
-        purge_ignore = "[*!#{v}]"
-        target_fname = "/etc/sudoers.d/10_janedoe_nopasswd#{v}"
+      let(:purge_ignore) do
+        case k
+        when :prefix
+          "[!#{v}]*"
+        else
+          "[*!#{v}]"
+        end
       end
+
+      target_fname = if k == :prefix
+                       "/etc/sudoers.d/#{v}10_janedoe_nopasswd"
+                     else
+                       "/etc/sudoers.d/10_janedoe_nopasswd#{v}"
+                     end
 
       describe command('touch /etc/sudoers.d/file-from-rpm'), :a do
         its(:exit_status) { is_expected.to eq 0 }
@@ -98,12 +104,14 @@ describe 'sudo::conf class' do
     end
 
     context "with ignore and #{k} set to #{v} specified without managed file" do
-      purge_ignore = case k
-                     when :prefix
-                       "[!#{v}]*"
-                     else
-                       "[*!#{v}]"
-                     end
+      let(:purge_ignore) do
+        case k
+        when :prefix
+          "[!#{v}]*"
+        else
+          "[*!#{v}]"
+        end
+      end
 
       describe command('touch /etc/sudoers.d/file-from-rpm'), :b do
         its(:exit_status) { is_expected.to eq 0 }

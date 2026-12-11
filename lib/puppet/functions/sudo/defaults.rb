@@ -44,7 +44,7 @@ Puppet::Functions.create_function(:'sudo::defaults') do
     entry = "Defaults\t#{key}"
 
     unless config.nil? || config.equal?(:undef)
-      entry.concat((config['list']).to_s) if config.key? 'list'
+      entry.concat(config['list'].to_s) if config.key? 'list'
 
       operator = '='
       operator = config['operator'] if config.key? 'operator'
