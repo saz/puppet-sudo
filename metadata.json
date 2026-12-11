@@ -1,6 +1,6 @@
 {
   "name": "saz-sudo",
-  "version": "9.0.2",
+  "version": "10.0.1",
   "author": "saz",
   "license": "Apache-2.0",
   "summary": "Manage sudo configuration via Puppet",
@@ -34,7 +34,6 @@
     {
       "operatingsystem": "Debian",
       "operatingsystemrelease": [
-        "11",
         "12"
       ]
     },
@@ -43,7 +42,8 @@
       "operatingsystemrelease": [
         "20.04",
         "22.04",
-        "24.04"
+        "24.04",
+        "26.04"
       ]
     },
     {
@@ -82,6 +82,12 @@
         "10",
         "11"
       ]
+    },
+    {
+      "operatingsystem": "TurrisOS"
+    },
+    {
+      "operatingsystem": "OpenWrt"
     }
   ],
   "dependencies": [],
