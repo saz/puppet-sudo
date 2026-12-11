@@ -42,7 +42,7 @@ Puppet::Functions.create_function(:'sudo::defaults') do
 
   def defaults_entry(key, config)
     entry = 'Defaults'
-    entry.concat((config['list']).to_s) if config&.key?('list')
+    entry.concat(config['list'].to_s) if config&.key?('list')
     entry << "\t#{key}"
 
     unless config.nil? || config.equal?(:undef)
